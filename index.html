@@ -450,6 +450,54 @@
     :focus-visible {outline:2px solid var(--primary-dark);outline-offset:3px}
     @media(max-width:700px){.nav-links{background:var(--header);border-color:var(--line)}.theme-toggle{margin-left:auto}.theme-toggle .theme-label{display:none}.theme-toggle{width:42px;padding:0}}
 
+
+/* Antikvarni katalog — experimental branch */
+:root {
+ --bg:#f3e8d1;--light:#fff8e9;--text:#35291d;--muted:#665442;
+ --primary:#9b783b;--primary-dark:#76531e;--line:#bca16c;
+ --header:#eee0c2;--hero-a:#fff7e5;--hero-b:#e4d1aa;
+ --button-a:#79551f;--button-b:#62431a;--button-text:#fff8e9;--image-bg:#e2d2b4;
+ --radius-lg:3px;--radius-xl:5px;--shadow-soft:0 6px 20px #49351b19;
+ --paper-grain:repeating-linear-gradient(0deg,transparent 0 3px,#79551f06 3px 4px);
+}
+:root[data-theme="dark"] {
+ --bg:#101010;--light:#1c1c1c;--text:#f4ead7;--muted:#c7bca9;
+ --primary:#c7a466;--primary-dark:#e1c48b;--line:#675334;
+ --header:#171717;--hero-a:#252525;--hero-b:#171717;
+ --button-a:#e1c48b;--button-b:#bd995a;--button-text:#16120d;--image-bg:#252525;
+ --paper-grain:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff03 3px 4px);
+}
+body{font-family:Georgia,"Times New Roman",serif;background-color:var(--bg);background-image:var(--paper-grain);font-size:17px}
+header{border-bottom:4px double var(--line);background-image:var(--paper-grain)}
+.nav{padding:.55rem 0}
+.nav-links{font-variant:small-caps;font-size:1.12rem;letter-spacing:.04em}
+.hero{padding-top:3rem}
+.hero-title,.section-title,.product-title{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:-.025em}
+.hero-title{font-size:clamp(2.4rem,5vw,4rem);line-height:1.08}
+.hero-subtitle,.section-subtitle,.about-text p,.product-desc{font-size:1.05rem}
+.section-title{font-size:2.1rem;display:flex;align-items:center;gap:.65rem}
+.section-title::before{content:"❦";color:var(--primary-dark);font-size:1.2rem}
+.hero-card,.product-card,.step-card,.contact-card{border:4px double var(--line);border-radius:3px;background-image:var(--paper-grain)}
+.hero-card{padding:1.15rem;position:relative}
+.hero-card-tag{font-family:Georgia,serif;letter-spacing:.14em;text-align:center;border-bottom:1px solid var(--line);padding-bottom:.6rem}
+.hero-img-wrap,.about-photo-inner,.product-image-wrap{border-radius:1px;border:1px solid var(--line)}
+.hero-badge,.chip{border:1px solid var(--line);border-radius:2px;box-shadow:none}
+.hero-badge{font-variant:small-caps;font-size:.88rem}
+.btn,.category-tabs .tab,.products-filters select{border-radius:2px;font-family:Georgia,serif;box-shadow:none}
+.btn{border:1px solid var(--line);letter-spacing:.02em;white-space:normal;text-align:center}
+.btn-secondary{border:1px solid var(--line)}
+.category-tabs .tab{padding:.55rem .95rem}
+.category-tabs .tab.active{border:1px solid var(--line)}
+.product-card{padding:.8rem}
+.product-title{font-size:1.35rem}
+.product-price{font-size:1.15rem}
+.product-tag{border-radius:1px;background:#231b12e8;color:#fff4db}
+.product-image-wrap img{height:clamp(180px,22vw,260px)}
+.step-number{border-radius:2px;border:1px solid var(--line)}
+.theme-toggle{border-radius:3px}
+footer{border-top:4px double var(--line);background-image:var(--paper-grain)}
+@media(max-width:700px){.hero{padding-top:1.7rem}.hero-title{font-size:2.45rem}.section-title{font-size:1.85rem}.nav-links{border-bottom:4px double var(--line)}.product-image-wrap img{height:240px}}
+
 </style>
   <!-- GitHub Pages rebuild -->
 </head>
