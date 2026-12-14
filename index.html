@@ -36,7 +36,10 @@
 
 
 
-  <style>
+  <script>
+(function(){let saved;try{saved=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=saved==="dark"||saved==="light"?saved:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})();
+</script>
+<style>
     :root {
       --primary: #b87a5b;
       --primary-dark: #9c6044;
@@ -411,29 +414,42 @@
       .products-grid { grid-template-columns: 1fr; }
     }
 
-    /* DARK MODE (tema) */
+    
+    /* Unified Bibi light / dark palette */
     :root {
-      --bg-main: #f9f5f2;
-      --bg-card: #ffffff;
-      --text-main: #1f1f1f;
-      --text-muted: #6b6b6b;
-      --border-main: #e7dfd7;
+      color-scheme: light;
+      --bg:#faf6ef; --light:#fff; --text:#35291f; --muted:#6d6055;
+      --primary:#967344; --primary-dark:#80613b;
+      --line:#e4d8c8; --header:#faf6ef; --hero-a:#fffaf2; --hero-b:#eee1cf;
+      --button-a:#80613b; --button-b:#6e502e; --button-text:#fff;
+      --image-bg:#eee5da;
     }
-    body.dark {
-      --bg-main: #121212;
-      --bg-card: #1e1e1e;
-      --text-main: #f1f1f1;
-      --text-muted: #b5b5b5;
-      --border-main: #2e2e2e;
+    :root[data-theme="dark"] {
+      color-scheme:dark;
+      --bg:#151311; --light:#24201c; --text:#f4eadc; --muted:#c5b7a7;
+      --primary:#c6a367; --primary-dark:#dfbf83;
+      --line:#45392d; --header:#1b1815; --hero-a:#302820; --hero-b:#211c18;
+      --button-a:#dfbf83; --button-b:#c6a367; --button-text:#151311;
+      --image-bg:#302820; --shadow-soft:0 10px 25px rgba(0,0,0,.24);
     }
-    body { background: var(--bg-main); color: var(--text-main); }
-    header, section, .product-card, .step-card, .contact-card { background: var(--bg-card); border-color: var(--border-main); }
-    p, span, small { color: var(--text-muted); }
+    body {background:var(--bg);color:var(--text)}
+    header,footer {background:var(--header);border-color:var(--line)}
+    .hero-card {background:linear-gradient(135deg,var(--hero-a),var(--hero-b));border:1px solid var(--line)}
+    .product-card,.step-card,.contact-card,.chip,.hero-badge {background:var(--light);border-color:var(--line)}
+    .product-image-wrap {background:var(--image-bg)}
+    .btn,.category-tabs .tab.active {background:linear-gradient(135deg,var(--button-a),var(--button-b));color:var(--button-text)}
+    .btn-secondary,.category-tabs .tab:not(.active),.products-filters select {background:var(--light);color:var(--primary-dark);border:1px solid var(--line)}
+    .products-filters select {color:var(--text)}
+    .nav-toggle {color:var(--text)}
+    .theme-toggle {flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;width:auto;height:42px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--light);color:var(--primary-dark);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer}
+    .theme-toggle svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+    .theme-toggle .sun {display:none}
+    [data-theme="dark"] .theme-toggle .sun {display:block}
+    [data-theme="dark"] .theme-toggle .moon {display:none}
+    :focus-visible {outline:2px solid var(--primary-dark);outline-offset:3px}
+    @media(max-width:700px){.nav-links{background:var(--header);border-color:var(--line)}.theme-toggle{margin-left:auto}.theme-toggle .theme-label{display:none}.theme-toggle{width:42px;padding:0}}
 
-    /* Chip u dark modu */
-    body.dark .chip{ background:#f2f2f2 !important; color:#1a1a1a !important; }
-    body.dark .chip span{ color:#1a1a1a !important; }
-  </style>
+</style>
 </head>
 
 <body id="top">
@@ -444,7 +460,7 @@
       <img src="images/logo-bibi-dark.png" alt="Bibi nakit – ručno rađen nakit od poludragog kamenja" class="logo-img">
     </a>
 
-    <button id="themeToggle" class="theme-toggle" aria-label="Promeni temu">🌙</button>
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Promeni temu"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span class="theme-label"></span></button>
 
     <button class="nav-toggle" aria-label="Otvori meni">☰</button>
 
@@ -663,26 +679,7 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
-<script>
-  // Tema
-  (function () {
-    const btn = document.getElementById("themeToggle");
-    if (!btn) return;
 
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark") {
-      document.body.classList.add("dark");
-      btn.textContent = "☀️";
-    }
-
-    btn.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      const isDark = document.body.classList.contains("dark");
-      btn.textContent = isDark ? "☀️" : "🌙";
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    });
-  })();
-</script>
 
 <script>
   // products.json učitavanje + filteri (BOM-safe)
@@ -835,5 +832,14 @@
   })();
 </script>
 
+<script>
+(function(){
+const root=document.documentElement,btn=document.getElementById("themeToggle");
+function sync(){const dark=root.dataset.theme==="dark";const label=dark?"Svetla tema":"Tamna tema";btn.querySelector(".theme-label").textContent=label;btn.setAttribute("aria-label",label);btn.setAttribute("aria-pressed",String(dark));btn.title=label}
+btn.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}sync()});
+window.addEventListener("storage",e=>{if(e.key==="theme"&&(e.newValue==="dark"||e.newValue==="light")){root.dataset.theme=e.newValue;sync()}});
+sync();
+})();
+</script>
 </body>
 </html>
